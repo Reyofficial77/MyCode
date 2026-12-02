@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+:root {
+  --bg-chrome: #181818;
+  --bg-editor: #1f1f1f;
+  --bg-elevated: #252526;
+  --bg-hover: #2a2d2e;
+  --bg-selected: #37373d;
+  --border-subtle: #2b2b2b;
+  --border-input: #3c3c3c;
+
+  --text-primary: #cccccc;
+  --text-bright: #e4e4e4;
+  --text-secondary: #9d9d9d;
+  --text-muted: #6e7681;
+
+  --accent-primary: #0078d4;
+  --accent-hover: #1a8ad4;
+  --accent-active: #005fa3;
+
+  --semantic-error: #f14c4c;
+  --semantic-error-bg: rgba(241, 76, 76, 0.14);
+  --semantic-warning: #cca700;
+  --semantic-warning-bg: rgba(204, 167, 0, 0.14);
+  --semantic-success: #4ec9b0;
+  --semantic-modified: #e2c08d;
+
+  --diff-add-bg: rgba(78, 201, 176, 0.12);
+  --diff-del-bg: rgba(241, 76, 76, 0.12);
+
+  --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  transition: none !important;
+  animation: none !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-chrome);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Custom calm scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(157, 157, 157, 0.25);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(157, 157, 157, 0.45);
+}
+
+/* CodeMirror 6 overrides matching DESIGN.md */
+.cm-editor {
+  height: 100%;
+  background-color: var(--bg-editor);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 21px;
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-scroller {
+  font-family: var(--font-mono);
+  overflow: auto;
+}
+.cm-gutters {
+  background-color: var(--bg-editor) !important;
+  color: var(--text-secondary) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  min-width: 46px;
+}
+.cm-activeLineGutter {
+  background-color: #242424 !important;
+  color: var(--text-bright) !important;
+}
+.cm-activeLine {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+.cm-cursor {
+  border-left-color: var(--text-bright) !important;
+}
+.cm-selectionBackground,
+.cm-editor ::selection {
+  background-color: rgba(0, 120, 212, 0.35) !important;
+}
+
+/* Error Lens (F-03) inline styles */
+.cm-error-lens-line-error {
+  background-color: var(--semantic-error-bg) !important;
+}
+.cm-error-lens-line-warning {
+  background-color: var(--semantic-warning-bg) !important;
+}
+.cm-error-lens-inline-error {
+  margin-left: 16px;
+  color: var(--semantic-error);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.92;
+  pointer-events: auto;
+}
+.cm-error-lens-inline-warning {
+  margin-left: 16px;
+  color: var(--semantic-warning);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.92;
+  pointer-events: auto;
+}
